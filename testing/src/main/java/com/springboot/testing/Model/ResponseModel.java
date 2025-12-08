@@ -57,4 +57,5 @@ public class ResponseModel {
         responseModel.setMessage(message);
         return new ResponseEntity<>(responseModel,httpStatus);
     }
+
 }

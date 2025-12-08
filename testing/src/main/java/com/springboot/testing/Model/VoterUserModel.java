@@ -13,15 +13,9 @@ public class VoterUserModel {
                    private String firstName;
                    private String lastName;
                    private Integer age;
-                   @JoinColumn(name = "street_id")
-                   @ManyToOne
-                   private StreetModel streetModel;
-               public VoterUserModel(){
 
-               }
 
-    public VoterUserModel(StreetModel streetModel, Integer age, String lastName, String firstName, Integer userId) {
-        this.streetModel = streetModel;
+    public VoterUserModel(Integer age, String lastName, String firstName, Integer userId) {
         this.age = age;
         this.lastName = lastName;
         this.firstName = firstName;
@@ -60,11 +54,5 @@ public class VoterUserModel {
         this.age = age;
     }
 
-    public StreetModel getStreetModel() {
-        return streetModel;
-    }
 
-    public void setStreetModel(StreetModel streetModel) {
-        this.streetModel = streetModel;
-    }
 }

@@ -14,26 +14,28 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
-@RequiredArgsConstructor
 public class VoterUserController {
 
-    @Autowired
-    private VoterUserService voterUserService;
-    @Autowired
-    private StreetService streetService;
+    private final VoterUserService voterUserService;
+
+    public VoterUserController(VoterUserService voterUserService) {
+        this.voterUserService = voterUserService;
+    }
 
               @RequestMapping(value = "/add-voter",method = RequestMethod.POST)
               public ResponseEntity<ResponseModel> addUser(@RequestBody VoterUserModel voterUserModel){
                   return voterUserService.addVoter(voterUserModel);
               }
-              @RequestMapping(value = "/get-voters",method = RequestMethod.GET)
-              public ResponseEntity<ResponseModel> getUser(){
+
+               @RequestMapping(value = "/get-voters",method = RequestMethod.GET)
+               public ResponseEntity<ResponseModel> getUser(){
                   return voterUserService.getVoters();
               }
-              @RequestMapping(value = "/update-voter",method = RequestMethod.PUT)
-             public ResponseEntity<ResponseModel> updateUser(@RequestBody  VoterUserModel voterUserModel){
+               @RequestMapping(value = "/update-voter",method = RequestMethod.PUT)
+               public ResponseEntity<ResponseModel> updateUser(@RequestBody  VoterUserModel voterUserModel){
                   return voterUserService.updateVoter(voterUserModel);
               }
+
               @RequestMapping(value = "/delete",method = RequestMethod.DELETE)
               public ResponseEntity<ResponseModel> deleteUser(@RequestParam Integer userId){
                    return voterUserService.removeVoter(userId);

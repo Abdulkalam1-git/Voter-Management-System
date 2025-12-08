@@ -18,7 +18,7 @@ public class StreetModel {
          private String streetName;
          private String district;
          private String state;
-         @JoinColumn(name = "voters")
+         @JoinColumn(name = "StreetModel")
          @OneToMany
          private List<VoterUserModel> voterUserModels;
 

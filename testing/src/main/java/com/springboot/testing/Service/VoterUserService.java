@@ -5,6 +5,7 @@ import com.springboot.testing.Model.ResponseModel;
 import com.springboot.testing.Model.VoterUserModel;
 import com.springboot.testing.Repository.VoterUserRepo;
 import lombok.Data;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -12,19 +13,19 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-import static com.springboot.testing.Model.ResponseModel.SuccessDeleteResponse;
-import static com.springboot.testing.Model.ResponseModel.SuccessResponse;
+import static com.springboot.testing.Model.ResponseModel.*;
 
 @Service
 public class VoterUserService {
 
-         private VoterUserRepo voterUserRepo;
+         private final VoterUserRepo voterUserRepo;
 
          public VoterUserService(VoterUserRepo voterUserRepo){
              this.voterUserRepo = voterUserRepo;
          }
 
          public ResponseEntity<ResponseModel> addVoter(VoterUserModel voterUserModel) {
+             voterUserModel.getUserId();
             VoterUserModel voterUserModel1 =   voterUserRepo.save(voterUserModel);
             return SuccessResponse("voter SuccessFully Added" , voterUserModel1, HttpStatus.CREATED);
          }
